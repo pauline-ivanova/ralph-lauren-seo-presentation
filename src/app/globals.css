@@ -132,36 +132,44 @@
     scrollbar-width: none !important;
 }
 
-/* Presentation typography — single scale for the entire deck */
+/* Presentation typography — anchored to Search + Inventory Sync (densest slide) */
 .presentation-root {
-  --type-title: clamp(1.75rem, 2.2vw + 0.75rem, 2.75rem);
+  --type-hero-title: clamp(2rem, 3.2vw + 0.5rem, 4.25rem);
+  --type-hero-title-lh: 1.2;
+  --type-title: clamp(1.75rem, 2.4vw + 0.5rem, 3.25rem);
   --type-title-lh: 1.3;
-  --type-subtitle: clamp(1rem, 1.5vw + 0.5rem, 1.25rem);
+  --type-transition: clamp(1.75rem, 3vw + 0.5rem, 3.75rem);
+  --type-transition-lh: 1.35;
+  --type-subtitle: clamp(0.9375rem, 1.15vw + 0.4rem, 1.3125rem);
   --type-subtitle-lh: 1.5;
-  --type-card-title: clamp(1.125rem, 1.5vw + 0.5rem, 1.5rem);
-  --type-card-title-lh: 1.4;
-  --type-body: clamp(0.875rem, 1vw + 0.5rem, 1.125rem);
-  --type-body-lh: 1.6;
+  --type-card-heading: clamp(0.8125rem, 0.85vw + 0.4rem, 0.875rem);
+  --type-card-heading-lh: 1.25;
+  --type-card-title: var(--type-card-heading);
+  --type-card-title-lh: var(--type-card-heading-lh);
+  --type-body: clamp(0.75rem, 0.8vw + 0.4rem, 0.875rem);
+  --type-body-lh: 1.5;
   --type-small: clamp(0.75rem, 0.8vw + 0.4rem, 0.875rem);
   --type-small-lh: 1.5;
-  --type-label: clamp(0.8125rem, 0.9vw + 0.45rem, 0.9375rem);
-  --type-label-lh: 1.4;
-  --type-stat: clamp(1.5rem, 3vw + 0.5rem, 2.5rem);
-  --type-code: clamp(1.25rem, 1.6vw + 0.5rem, 1.625rem);
+  --type-label: clamp(0.8125rem, 0.85vw + 0.4rem, 0.875rem);
+  --type-label-lh: 1.25;
+  --type-stat: clamp(1.25rem, 2.2vw + 0.5rem, 1.75rem);
+  --type-code: clamp(0.8125rem, 0.85vw + 0.4rem, 0.875rem);
   --type-code-lh: 1.3;
-  --type-overline: 0.75rem;
+  --type-overline: 0.625rem;
 }
 
-@media (max-height: 820px) {
+@media (max-height: 820px) and (max-width: 1279px) {
   .presentation-root {
+    --type-hero-title: clamp(1.625rem, 2.4vh + 0.5rem, 2.375rem);
     --type-title: clamp(1.375rem, 2vh + 0.5rem, 2rem);
+    --type-transition: clamp(1.375rem, 2vh + 0.5rem, 2rem);
     --type-subtitle: clamp(0.875rem, 1.2vh + 0.5rem, 1.125rem);
-    --type-card-title: clamp(1rem, 1.5vh + 0.5rem, 1.25rem);
-    --type-body: clamp(0.8125rem, 1vh + 0.5rem, 1rem);
+    --type-card-heading: clamp(0.75rem, 0.8vh + 0.4rem, 0.8125rem);
+    --type-body: clamp(0.6875rem, 0.8vh + 0.4rem, 0.8125rem);
     --type-small: clamp(0.6875rem, 0.8vh + 0.4rem, 0.8125rem);
-    --type-label: clamp(0.75rem, 0.9vh + 0.4rem, 0.875rem);
-    --type-stat: clamp(1.375rem, 2.5vh + 0.5rem, 2rem);
-    --type-code: clamp(1.125rem, 1.4vh + 0.5rem, 1.375rem);
+    --type-label: clamp(0.75rem, 0.8vh + 0.4rem, 0.8125rem);
+    --type-stat: clamp(1.125rem, 2vh + 0.5rem, 1.5rem);
+    --type-code: clamp(0.75rem, 0.8vh + 0.4rem, 0.8125rem);
   }
 }
 
@@ -179,14 +187,29 @@
   max-height: calc(100dvh - var(--header-height));
 }
 
+.type-hero-title {
+  font-size: var(--type-hero-title);
+  line-height: var(--type-hero-title-lh);
+}
+
 .type-title {
   font-size: var(--type-title);
   line-height: var(--type-title-lh);
 }
 
+.type-transition {
+  font-size: var(--type-transition);
+  line-height: var(--type-transition-lh);
+}
+
 .type-subtitle {
   font-size: var(--type-subtitle);
   line-height: var(--type-subtitle-lh);
+}
+
+.type-card-heading {
+  font-size: var(--type-card-heading);
+  line-height: var(--type-card-heading-lh);
 }
 
 .type-card-title {
@@ -234,6 +257,19 @@
   line-height: var(--type-small-lh);
 }
 
+.url-link {
+  text-decoration-line: underline;
+  text-decoration-color: rgb(197 160 89 / 0.45);
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .url-link:hover {
+    text-decoration-color: rgb(197 160 89 / 0.9);
+  }
+}
+
 @layer components {
   .rl-plaque {
     @apply transition-all duration-300 ease-out;
@@ -257,7 +293,19 @@
     }
 
     .rl-plaque--highlight:hover {
-      @apply border-[#C5A059]/40;
+      @apply border-[#C5A059]/50 shadow-md shadow-[#C5A059]/10;
+    }
+
+    .rl-plaque--static:hover {
+      transform: none;
+    }
+
+    .rl-plaque--static.rl-plaque--muted:hover {
+      @apply bg-[#041E3A]/[0.05];
+    }
+
+    .rl-plaque--static.rl-plaque--highlight:hover {
+      @apply bg-[#C5A059]/[0.1];
     }
 
     .rl-plaque--dark:hover {

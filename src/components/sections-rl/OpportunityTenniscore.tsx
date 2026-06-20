@@ -4,8 +4,11 @@ import { motion } from "framer-motion";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { Crown, AlertTriangle, LayoutTemplate } from "lucide-react";
 import { SlideFrame } from "@/components/ui/SlideFrame";
-import { CHART_AXIS_TICK, CHART_TOOLTIP_STYLE } from "@/lib/chart-theme";
+import { CHART_AXIS_TICK, CHART_SLIDE_CLASS, CHART_TOOLTIP_STYLE } from "@/lib/chart-theme";
+import { UrlLink } from "@/components/ui/UrlLink";
 import { slideSources } from "@/lib/data-sources";
+import { referenceUrls } from "@/lib/reference-urls";
+import { bodyPrimary } from "@/lib/typography";
 
 const fiveYearData = [
   { year: "2022", interest: 30 },
@@ -25,12 +28,13 @@ export function OpportunityTenniscore({ part }: OpportunityTenniscoreProps) {
         title="Tenniscore — Brand Authority Without Search Visibility"
         subtitle="Ralph Lauren owns the cultural authority — but not the search visibility."
         sources={slideSources.tenniscore.insight}
+        className="space-y-6 md:space-y-8"
       >
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="h-[280px] md:h-[320px] w-full"
+          className={CHART_SLIDE_CLASS}
         >
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={fiveYearData} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
@@ -58,7 +62,7 @@ export function OpportunityTenniscore({ part }: OpportunityTenniscoreProps) {
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
         <div className="space-y-6">
-          <p className="type-body text-[#041E3A]/75">
+          <p className={bodyPrimary}>
             <strong className="font-medium text-[#041E3A]">Demand:</strong> &apos;Tennis outfit&apos; drives 1.9K UK / 21K global searches. Tennis aesthetic at a 5-year peak in 2026.
           </p>
           <div className="rl-plaque rl-plaque--light group p-5 bg-white/60 border border-[#041E3A]/10">
@@ -66,14 +70,15 @@ export function OpportunityTenniscore({ part }: OpportunityTenniscoreProps) {
               <AlertTriangle className="w-4 h-4 text-[#C5A059]" />
               <span className="type-overline text-[#041E3A] tracking-widest uppercase">Inventory</span>
             </div>
-            <p className="type-body text-[#041E3A]/75">
-              Hugo Boss runs <code className="type-code-inline text-[#041E3A]/80">/men-tennis-and-padel/</code>. RL has{" "}
+            <p className={bodyPrimary}>
+              Hugo Boss runs{" "}
+              <UrlLink href={referenceUrls.hugoBoss.menTennisAndPadel}>/men-tennis-and-padel/</UrlLink>. RL has{" "}
               <strong className="font-medium">271</strong> polos and <strong className="font-medium">16</strong> pleated skirts — zero dedicated tennis apparel URLs.
             </p>
           </div>
           <div className="flex items-start gap-3">
             <Crown className="w-4 h-4 text-[#C5A059] mt-1 shrink-0" />
-            <p className="type-body text-[#041E3A]/75">
+            <p className={bodyPrimary}>
               Most brands borrow the trend; RL already lives it.
             </p>
           </div>
@@ -89,7 +94,7 @@ export function OpportunityTenniscore({ part }: OpportunityTenniscoreProps) {
             <LayoutTemplate className="w-4 h-4 text-[#C5A059]" />
             <p className="type-overline text-[#C5A059] tracking-widest uppercase">SEO Action</p>
           </div>
-          <p className="type-body text-[#041E3A]/75 mb-6">
+          <p className={`${bodyPrimary} mb-4`}>
             Launch a curated, cross-category hub to aggregate scattered inventory.
           </p>
           <code className="type-code text-[#041E3A]">/explore/tennis-club/</code>

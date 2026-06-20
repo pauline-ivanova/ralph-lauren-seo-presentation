@@ -1,86 +1,115 @@
 "use client";
 
-import { Check, Mail, Phone, Link as LinkIcon } from "lucide-react";
+import { Briefcase, Layers, Link as LinkIcon, Mail, Phone, Users } from "lucide-react";
 import { SlideFrame } from "@/components/ui/SlideFrame";
+import { cardHeading } from "@/lib/typography";
+
+const cardClass =
+  "rl-plaque rl-plaque--solid border border-[#041E3A]/10 bg-white rounded-xl shadow-sm flex flex-col h-full overflow-hidden";
+
+const contactCardClass = `${cardClass} border-[#C5A059]/25 bg-gradient-to-br from-white to-[#C5A059]/[0.04]`;
+
+const rowClass = "px-4 py-3 flex items-center gap-3 min-h-0";
+const iconWrapClass =
+  "w-9 h-9 rounded-lg bg-[#C5A059]/12 flex items-center justify-center shrink-0";
+const iconClass = "w-5 h-5 text-[#C5A059]";
+const valueClass = `${cardHeading} break-words`;
 
 const FIT_POINTS = [
   {
-    title: "eCommerce SEO Strategist",
-    text: "Agency and in-house experience delivering technical, content and digital PR strategies for premium retail brands.",
+    icon: Briefcase,
+    title: "Premium Retail SEO",
+    text: "Agency and in-house roles — technical, content and digital PR for luxury and premium fashion brands.",
   },
   {
-    title: "Predictive, Not Reactive",
-    text: "Translating visual trend signals and search data into scalable, inventory-backed SEO opportunities.",
+    icon: Users,
+    title: "Cross-Functional Delivery",
+    text: "Aligning SEO with Merchandising, PIM and development — the stakeholders this model depends on.",
   },
   {
-    title: "Commercial Rigor",
-    text: "Measuring impact through revenue-linked KPIs — Share of Voice and incremental category revenue, not vanity traffic.",
+    icon: Layers,
+    title: "Proven at Scale",
+    text: "Deploying facets, curated hubs and metadata automation in complex eCommerce environments.",
   },
-];
+] as const;
+
+const CONTACT_LINKS = [
+  {
+    icon: Mail,
+    href: "mailto:work.polina.ivanova@gmail.com",
+    value: "work.polina.ivanova@gmail.com",
+    ariaLabel: "Email work.polina.ivanova@gmail.com",
+  },
+  {
+    icon: Phone,
+    href: "tel:+447918329441",
+    value: "+44 79 1832 9441",
+    ariaLabel: "Phone +44 79 1832 9441",
+  },
+  {
+    icon: LinkIcon,
+    href: "https://www.linkedin.com/in/polina-a-ivanova/",
+    external: true,
+    value: "linkedin.com/in/polina-a-ivanova/",
+    ariaLabel: "LinkedIn profile polina-a-ivanova",
+  },
+] as const;
+
+function CardHeader({ title }: { title: string }) {
+  return (
+    <div className="px-4 py-3 border-b border-[#041E3A]/10 bg-[#041E3A]/[0.03] shrink-0">
+      <h3 className={cardHeading}>{title}</h3>
+    </div>
+  );
+}
 
 export function Contact() {
   return (
     <SlideFrame
-      overline="Contact"
-      title="Let's Connect"
-      subtitle="I'd welcome the opportunity to discuss how this strategy can drive Ralph Lauren's organic growth."
+      overline="Closing"
+      title="I Welcome Your Questions"
+      subtitle="Ready to discuss how this model fits Ralph Lauren UK."
+      className="space-y-3 md:space-y-4"
+      headerClassName="space-y-1 max-w-3xl"
+      subtitleClassName="leading-snug"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-        <div className="lg:col-span-7">
-          <div className="rl-plaque rl-plaque--solid group p-6 bg-white border border-[#041E3A]/10 rounded-2xl shadow-sm h-full">
-            <h3 className="type-card-title font-serif text-[#041E3A] mb-5">Why Me?</h3>
-            <ul className="space-y-5">
-              {FIT_POINTS.map((point) => (
-                <li key={point.title} className="flex gap-3 items-start">
-                  <div className="mt-0.5 shrink-0 w-5 h-5 rounded-full bg-[#C5A059]/15 flex items-center justify-center">
-                    <Check className="w-3 h-3 text-[#C5A059]" />
-                  </div>
-                  <div>
-                    <span className="type-body font-medium text-[#041E3A]">{point.title}</span>
-                    <p className="type-small text-[#041E3A]/60 mt-1 leading-snug">{point.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-stretch">
+        <div className={cardClass}>
+          <CardHeader title="Why Me?" />
+          <div className="flex-1 grid grid-rows-3 divide-y divide-[#041E3A]/8 min-h-0">
+            {FIT_POINTS.map((point) => (
+              <div key={point.title} className={`${rowClass} items-start`}>
+                <div className={iconWrapClass}>
+                  <point.icon className={iconClass} aria-hidden strokeWidth={1.75} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className={valueClass}>{point.title}</p>
+                  <p className="type-small text-[#041E3A]/55 mt-0.5 leading-snug">{point.text}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <div className="rl-plaque rl-plaque--dark p-6 bg-[#041E3A] text-white rounded-2xl shadow-xl h-full flex flex-col justify-center">
-            <p className="type-overline text-[#C5A059] mb-5 tracking-widest uppercase">Contact Info</p>
-            <div className="space-y-4">
+        <div className={contactCardClass}>
+          <CardHeader title="Contact Info" />
+          <div className="flex-1 grid grid-rows-3 divide-y divide-[#041E3A]/8 min-h-0">
+            {CONTACT_LINKS.map((link) => (
               <a
-                href="mailto:work.polina.ivanova@gmail.com"
-                className="flex items-center gap-3 text-white/70 hover:text-white transition-colors group"
+                key={link.href}
+                href={link.href}
+                aria-label={link.ariaLabel}
+                {...("external" in link && link.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className={`${rowClass} text-[#041E3A]/80 hover:text-[#041E3A] transition-colors group`}
               >
-                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-[#C5A059]/20 group-hover:text-[#C5A059] transition-colors">
-                  <Mail className="w-4 h-4" />
+                <div className={`${iconWrapClass} group-hover:bg-[#C5A059]/20 transition-colors`}>
+                  <link.icon className={iconClass} aria-hidden strokeWidth={1.75} />
                 </div>
-                <span className="type-body font-medium break-all">work.polina.ivanova@gmail.com</span>
+                <p className={`${valueClass} min-w-0 flex-1`}>{link.value}</p>
               </a>
-
-              <a
-                href="tel:+447918329441"
-                className="flex items-center gap-3 text-white/70 hover:text-white transition-colors group"
-              >
-                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-[#C5A059]/20 group-hover:text-[#C5A059] transition-colors">
-                  <Phone className="w-4 h-4" />
-                </div>
-                <span className="type-body font-medium whitespace-nowrap">+44 79 1832 9441</span>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/polina-a-ivanova/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-white/70 hover:text-white transition-colors group"
-              >
-                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-[#C5A059]/20 group-hover:text-[#C5A059] transition-colors">
-                  <LinkIcon className="w-4 h-4" />
-                </div>
-                <span className="type-body font-medium break-all">linkedin.com/in/polina-a-ivanova/</span>
-              </a>
-            </div>
+            ))}
           </div>
         </div>
       </div>

@@ -99,7 +99,7 @@ function NavPill({
 
         "relative inline-flex items-center justify-center min-h-[36px] px-3.5 py-2 text-[13px] font-medium rounded-full transition-colors whitespace-nowrap duration-300 snap-center shrink-0",
 
-        isActive ? "text-white" : "text-[#041E3A]/50 hover:text-[#041E3A] hover:bg-[#041E3A]/5 active:bg-[#041E3A]/10",
+        isActive ? "text-white" : "text-[#041E3A]/65 hover:text-[#041E3A] hover:bg-[#041E3A]/5 active:bg-[#041E3A]/10",
 
         className
 

@@ -10,7 +10,7 @@ export const slideSources = {
     action: "Semrush UK (Jun 2026) · RL UK category sitemap · Hugo Boss UK sitemap",
   },
   resortWear: {
-    insight: "Semrush UK (Jun 2026) · RL UK site structure",
+    insight: "Semrush UK (Jun 2026) · Google SERP · RL UK site structure",
     action: "RL UK sitemap · Tommy Hilfiger, Zara & Boss sitemaps",
   },
   prioritisation: {

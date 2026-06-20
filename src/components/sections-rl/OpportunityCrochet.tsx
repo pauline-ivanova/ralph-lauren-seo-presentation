@@ -13,8 +13,16 @@ import {
 } from "recharts";
 import { Search, ShoppingBag } from "lucide-react";
 import { SlideFrame } from "@/components/ui/SlideFrame";
-import { CHART_AXIS_TICK, CHART_LEGEND_STYLE, CHART_TOOLTIP_STYLE } from "@/lib/chart-theme";
+import {
+  CHART_AXIS_TICK,
+  CHART_LEGEND_STYLE,
+  CHART_SLIDE_CLASS,
+  CHART_TOOLTIP_STYLE,
+} from "@/lib/chart-theme";
+import { UrlLink } from "@/components/ui/UrlLink";
 import { slideSources } from "@/lib/data-sources";
+import { referenceUrls } from "@/lib/reference-urls";
+import { bodyPrimary } from "@/lib/typography";
 
 const trendData = [
   { month: "Jan", pinterest: 20, google: 10 },
@@ -36,12 +44,13 @@ export function OpportunityCrochet({ part }: OpportunityCrochetProps) {
         title="Crochet — Low-Effort Revenue Opportunity"
         subtitle="Demand, inventory, and competitor validation already exist — the fastest opportunity to commercialise."
         sources={slideSources.crochet.insight}
+        className="space-y-6 md:space-y-8"
       >
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="h-[280px] md:h-[320px] w-full"
+          className={CHART_SLIDE_CLASS}
         >
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={trendData} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
@@ -73,12 +82,13 @@ export function OpportunityCrochet({ part }: OpportunityCrochetProps) {
               <Search className="w-4 h-4 text-[#C5A059]" />
               <span className="type-overline text-[#041E3A]/50 tracking-widest uppercase">Demand</span>
             </div>
-            <p className="type-body text-[#041E3A]/75">1.0K UK searches (14.5K global). Easy KD (15%). Pinterest peaks in spring; Google peaks in summer.</p>
+            <p className={bodyPrimary}>1.0K UK searches (14.5K global). Easy KD (15%). Pinterest peaks in spring; Google peaks in summer.</p>
           </div>
           <div>
             <span className="type-overline text-[#041E3A]/50 tracking-widest uppercase block mb-2">Competitors</span>
-            <p className="type-body text-[#041E3A]/75">
-              Reiss launched <code className="type-code-inline text-[#041E3A]/80">pattern-crochet</code> facet in May 2026. RL has no equivalent URL.
+            <p className={bodyPrimary}>
+              Reiss launched{" "}
+              <UrlLink href={referenceUrls.reiss.patternCrochet}>pattern-crochet</UrlLink> facet in May 2026. RL has no equivalent URL.
             </p>
           </div>
           <div>
@@ -86,7 +96,7 @@ export function OpportunityCrochet({ part }: OpportunityCrochetProps) {
               <ShoppingBag className="w-4 h-4 text-[#C5A059]" />
               <span className="type-overline text-[#041E3A]/50 tracking-widest uppercase">Inventory</span>
             </div>
-            <p className="type-body text-[#041E3A]/75">
+            <p className={bodyPrimary}>
               <strong className="font-medium text-[#041E3A]">14</strong> relevant RL SKUs live today — but dispersed across categories.
             </p>
           </div>
@@ -99,7 +109,7 @@ export function OpportunityCrochet({ part }: OpportunityCrochetProps) {
           className="rl-plaque rl-plaque--accent group flex flex-col justify-center p-6 rounded-2xl md:border-l border-[#C5A059]/30 md:pl-10 pt-6 md:pt-0 border-t md:border-t-0 border-[#C5A059]/20 bg-white/40 border border-[#041E3A]/8"
         >
           <p className="type-overline text-[#C5A059] tracking-widest uppercase mb-3">SEO Action</p>
-          <p className="type-body text-[#041E3A]/75 mb-6">
+          <p className={`${bodyPrimary} mb-4`}>
             Launch a dedicated, indexable facet within Men&apos;s/Women&apos;s Shirts & Knitwear.
           </p>
           <code className="type-code text-[#041E3A]">/r/crochet</code>

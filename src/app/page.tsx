@@ -36,10 +36,7 @@ export default function PresentationRL() {
         </Slide>
 
         <Slide id={anchor.theVision}>
-          <FadeIn><TheVision part="shift" /></FadeIn>
-        </Slide>
-        <Slide id={anchor.theVisionStrategy}>
-          <FadeIn><TheVision part="strategy" /></FadeIn>
+          <FadeIn><TheVision /></FadeIn>
         </Slide>
 
         <Slide id={anchor.opportunities}>
@@ -76,17 +73,11 @@ export default function PresentationRL() {
         </Slide>
 
         <Slide id={anchor.prioritisation}>
-          <FadeIn><PrioritisationFramework part="factors" /></FadeIn>
-        </Slide>
-        <Slide id={anchor.prioritisationScoring}>
-          <FadeIn><PrioritisationFramework part="scoring" /></FadeIn>
+          <FadeIn><PrioritisationFramework /></FadeIn>
         </Slide>
 
         <Slide id={anchor.trendRunway}>
-          <FadeIn><TrendRunway part="early" /></FadeIn>
-        </Slide>
-        <Slide id={anchor.trendRunwayPeak}>
-          <FadeIn><TrendRunway part="peak" /></FadeIn>
+          <FadeIn><TrendRunway /></FadeIn>
         </Slide>
 
         <Slide id={anchor.technicalIntro}>
@@ -96,17 +87,11 @@ export default function PresentationRL() {
         </Slide>
 
         <Slide id={anchor.technicalExecution}>
-          <FadeIn><TechnicalExecution part="indexation" /></FadeIn>
-        </Slide>
-        <Slide id={anchor.technicalLinking}>
-          <FadeIn><TechnicalExecution part="linking" /></FadeIn>
+          <FadeIn><TechnicalExecution /></FadeIn>
         </Slide>
 
         <Slide id={anchor.automation}>
-          <FadeIn><AutomationEngine part="problem" /></FadeIn>
-        </Slide>
-        <Slide id={anchor.automationSolution}>
-          <FadeIn><AutomationEngine part="solution" /></FadeIn>
+          <FadeIn><AutomationEngine /></FadeIn>
         </Slide>
 
         <Slide id={anchor.kpisIntro}>
@@ -116,17 +101,11 @@ export default function PresentationRL() {
         </Slide>
 
         <Slide id={anchor.kpis}>
-          <FadeIn><KPIs part="growth" /></FadeIn>
-        </Slide>
-        <Slide id={anchor.kpisCommercial}>
-          <FadeIn><KPIs part="commercial" /></FadeIn>
+          <FadeIn><KPIs /></FadeIn>
         </Slide>
 
         <Slide id={anchor.first90Days}>
-          <FadeIn><First90Days part="start" /></FadeIn>
-        </Slide>
-        <Slide id={anchor.first90DaysScale}>
-          <FadeIn><First90Days part="scale" /></FadeIn>
+          <FadeIn><First90Days /></FadeIn>
         </Slide>
 
         <Slide id={anchor.summary}>

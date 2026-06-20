@@ -3,6 +3,7 @@
 export const anchor = {
   title: "title",
   theVision: "the-vision",
+  /** @deprecated merged into theVision — kept for old hash links */
   theVisionStrategy: "the-vision-strategy",
   opportunities: "opportunities",
   crochet: "crochet",
@@ -13,18 +14,24 @@ export const anchor = {
   resortWearAction: "resort-wear-action",
   prioritisationIntro: "prioritisation-intro",
   prioritisation: "prioritisation",
+  /** @deprecated merged into prioritisation — kept for old hash links */
   prioritisationScoring: "prioritisation-scoring",
   trendRunway: "trend-runway",
+  /** @deprecated merged into trendRunway — kept for old hash links */
   trendRunwayPeak: "trend-runway-peak",
   technicalIntro: "technical-intro",
   technicalExecution: "technical-execution",
+  /** @deprecated merged into technicalExecution — kept for old hash links */
   technicalLinking: "technical-linking",
   automation: "automation",
+  /** @deprecated merged into automation — kept for old hash links */
   automationSolution: "automation-solution",
   kpisIntro: "kpis-intro",
   kpis: "kpis",
+  /** @deprecated merged into kpis — kept for old hash links */
   kpisCommercial: "kpis-commercial",
   first90Days: "first-90-days",
+  /** @deprecated merged into first90Days — kept for old hash links */
   first90DaysScale: "first-90-days-scale",
   summary: "summary",
   dataSources: "data-sources",
@@ -86,12 +93,31 @@ export function resolveChapter(slideId: string): ChapterId {
   return ANCHOR_TO_CHAPTER[slideId as SlideAnchor] ?? CHAPTERS[0].id;
 }
 
+/** Deprecated slide IDs → current DOM anchor */
+const SLIDE_ALIASES: Partial<Record<SlideAnchor, SlideAnchor>> = {
+  [anchor.theVisionStrategy]: anchor.theVision,
+  [anchor.prioritisationScoring]: anchor.prioritisation,
+  [anchor.trendRunwayPeak]: anchor.trendRunway,
+  [anchor.technicalLinking]: anchor.technicalExecution,
+  [anchor.automationSolution]: anchor.automation,
+  [anchor.kpisCommercial]: anchor.kpis,
+  [anchor.first90DaysScale]: anchor.first90Days,
+};
+
+export function resolveSlideTarget(slideId: string): string {
+  if (isSlideAnchor(slideId) && SLIDE_ALIASES[slideId]) {
+    return SLIDE_ALIASES[slideId]!;
+  }
+  return slideId;
+}
+
 export function isSlideAnchor(value: string): value is SlideAnchor {
   return value in ANCHOR_TO_CHAPTER;
 }
 
 export function scrollToAnchor(targetId: string, behavior: ScrollBehavior = "smooth") {
-  const target = document.getElementById(targetId);
+  const resolvedId = resolveSlideTarget(targetId);
+  const target = document.getElementById(resolvedId);
   const mainEl = document.getElementById("main-scroll");
   if (!target || !mainEl) return false;
 
@@ -100,8 +126,8 @@ export function scrollToAnchor(targetId: string, behavior: ScrollBehavior = "smo
     behavior,
   });
 
-  if (window.location.hash !== `#${targetId}`) {
-    history.replaceState(null, "", `#${targetId}`);
+  if (window.location.hash !== `#${resolvedId}`) {
+    history.replaceState(null, "", `#${resolvedId}`);
   }
 
   return true;
