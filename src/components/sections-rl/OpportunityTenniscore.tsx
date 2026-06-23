@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { Crown, AlertTriangle, LayoutTemplate } from "lucide-react";
 import { SlideFrame } from "@/components/ui/SlideFrame";
-import { CHART_AXIS_TICK, CHART_SLIDE_CLASS, CHART_TOOLTIP_STYLE } from "@/lib/chart-theme";
+import { ChartTooltip } from "@/components/ui/ChartTooltip";
+import { CHART_AXIS_TICK, CHART_SLIDE_CLASS } from "@/lib/chart-theme";
 import { UrlLink } from "@/components/ui/UrlLink";
 import { slideSources } from "@/lib/data-sources";
 import { referenceUrls } from "@/lib/reference-urls";
@@ -41,10 +42,7 @@ export function OpportunityTenniscore({ part }: OpportunityTenniscoreProps) {
               <CartesianGrid strokeDasharray="3 3" stroke="#041E3A" opacity={0.08} vertical={false} />
               <XAxis dataKey="year" axisLine={false} tickLine={false} tick={CHART_AXIS_TICK} />
               <YAxis axisLine={false} tickLine={false} tick={CHART_AXIS_TICK} />
-              <Tooltip
-                contentStyle={CHART_TOOLTIP_STYLE}
-                formatter={(value) => [`${value} Index`, "Interest"]}
-              />
+              <Tooltip content={ChartTooltip} formatter={(value) => [`${value} Index`, "Interest"]} />
               <Line type="monotone" dataKey="interest" stroke="#C5A059" strokeWidth={2} dot={{ r: 3, fill: "#041E3A" }} />
             </LineChart>
           </ResponsiveContainer>

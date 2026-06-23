@@ -11,13 +11,13 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
+import { ChartTooltip } from "@/components/ui/ChartTooltip";
 import { Search, ShoppingBag } from "lucide-react";
 import { SlideFrame } from "@/components/ui/SlideFrame";
 import {
   CHART_AXIS_TICK,
   CHART_LEGEND_STYLE,
   CHART_SLIDE_CLASS,
-  CHART_TOOLTIP_STYLE,
 } from "@/lib/chart-theme";
 import { UrlLink } from "@/components/ui/UrlLink";
 import { slideSources } from "@/lib/data-sources";
@@ -57,7 +57,7 @@ export function OpportunityCrochet({ part }: OpportunityCrochetProps) {
               <CartesianGrid strokeDasharray="3 3" stroke="#041E3A" opacity={0.08} vertical={false} />
               <XAxis dataKey="month" axisLine={false} tickLine={false} tick={CHART_AXIS_TICK} />
               <YAxis axisLine={false} tickLine={false} tick={CHART_AXIS_TICK} />
-              <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
+              <Tooltip content={ChartTooltip} />
               <Legend iconType="plainline" wrapperStyle={CHART_LEGEND_STYLE} />
               <Line type="monotone" dataKey="pinterest" name="Pinterest" stroke="#C5A059" strokeWidth={2} dot={false} />
               <Line type="monotone" dataKey="google" name="Google" stroke="#041E3A" strokeWidth={2} dot={false} />
